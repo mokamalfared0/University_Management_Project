@@ -1,0 +1,653 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace UniversityManagementSystem
+{
+    // كود محمد هشام
+    public class StudentRegistration
+    {
+        public List<Student> RegisterStudents()
+        {
+            Console.Write("Enter number of students: ");
+            int num = int.Parse(Console.ReadLine());
+            List<Student> students = new List<Student>();
+            Random random = new Random();
+
+            for (int i = 0; i < num; i++)
+            {
+                Console.WriteLine($"\n========== Student {i + 1} ==========");
+                Console.Write("Enter Name: ");
+                string name = Console.ReadLine();
+                Console.Write("Enter Age: ");
+                int age = int.Parse(Console.ReadLine());
+                Console.Write("Enter Level: ");
+                int level = int.Parse(Console.ReadLine());
+                Console.Write("Enter GPA: ");
+                double gpa = double.Parse(Console.ReadLine());
+                Console.Write("Enter Email: ");
+                string email = Console.ReadLine();
+
+                int id = random.Next(1000, 9999);
+                Student student = new Student(
+                    id,
+                    name,
+                    age,
+                    level,
+                    gpa,
+                    email
+                );
+
+                students.Add(student);
+                Console.WriteLine("------------------------------------");
+                Console.WriteLine("Student Registered Successfully!");
+                Console.WriteLine($"Student ID: {id}");
+                Console.WriteLine("------------------------------------");
+            }
+
+            return students;
+        }
+    }
+    // نهاية كود محمد هشام
+
+    // كود ندى
+    #region Course
+    public class Course
+    {
+        public int CourseId { get; set; }
+        public string CourseName { get; set; }
+        public int CreditHours { get; set; }
+        public int MaxStudents { get; set; }
+
+        public Course(int courseId, string courseName, int creditHours, int maxStudents)
+        {
+            CourseId = courseId;
+            CourseName = courseName;
+            CreditHours = creditHours;
+            MaxStudents = maxStudents;
+        }
+
+        public void DisplayCourse()
+        {
+            Console.WriteLine($"CourseId: {CourseId}");
+            Console.WriteLine($"CourseName: {CourseName}");
+            Console.WriteLine($"CreditHours: {CreditHours}");
+            Console.WriteLine($"MaxStudents: {MaxStudents}");
+            Console.WriteLine("====================================");
+        }
+    }
+    #endregion
+
+    #region Student
+    public class Student
+    {
+        public int StudentId { get; set; }
+        public string Name { get; set; }
+        public int Age { get; set; }
+        public int Level { get; set; }
+        public double GPA { get; set; }
+        public string Email { get; set; }
+        public List<Course> RegisteredCourses { get; set; }
+
+        public Student(int id, string name, int age, int level, double gpa, string email)
+        {
+            StudentId = id;
+            Name = name;
+            Age = age;
+            Level = level;
+            GPA = gpa;
+            Email = email;
+            RegisteredCourses = new List<Course>();
+        }
+    }
+    #endregion
+
+    #region CourseRegistration
+    public class CourseRegistration
+    {
+        public void ShowCourse(List<Course> courses)
+        {
+            foreach (var course in courses)
+            {
+                course.DisplayCourse();
+            }
+        }
+
+        public void RegisterCourse(Student student, List<Course> courses)
+        {
+            string choice;
+            do
+            {
+                Console.Write("Enter Course ID: ");
+                int courseId;
+                while (!int.TryParse(Console.ReadLine(), out courseId))
+                {
+                    Console.Write("Please enter a valid Course ID: ");
+                }
+
+                Course selectedCourse = courses.FirstOrDefault(c => c.CourseId == courseId);
+                if (selectedCourse != null)
+                {
+                    if (student.RegisteredCourses.Any(c => c.CourseId == courseId))
+                    {
+                        Console.WriteLine("You already registered this course!");
+                    }
+                    else
+                    {
+                        student.RegisteredCourses.Add(selectedCourse);
+                        Console.WriteLine("Course Registered Successfully!");
+                    }
+                }
+                else
+                {
+                    Console.WriteLine("Course Not Found!");
+                }
+
+                Console.Write("Do you want to register another course? (yes/no): ");
+                choice = Console.ReadLine();
+            } while (choice != null && (choice.ToLower() == "y" || choice.ToLower() == "yes"));
+        }
+
+        public void ShowRegisteredCourses(Student student)
+        {
+            Console.WriteLine($"\nCourses Registered By {student.Name}");
+            foreach (var course in student.RegisteredCourses)
+            {
+                Console.WriteLine(course.CourseName);
+            }
+        }
+    }
+    #endregion
+    // نهاية كود ندى
+
+    // كود محمود حماد
+    public class Doctor
+    {
+        public int DoctorId { get; set; }
+        public string Name { get; set; }
+        public string Specialization { get; set; }
+        public string Email { get; set; }
+
+        public Doctor(int doctorId, string name, string specialization, string email)
+        {
+            DoctorId = doctorId;
+            Name = name;
+            Specialization = specialization;
+            Email = email;
+        }
+    }
+
+    public class DoctorRegistration
+    {
+        public List<Doctor> RegisterDoctors()
+        {
+            Console.Write("Enter Number Of Doctors: ");
+            int num = int.Parse(Console.ReadLine());
+            List<Doctor> doctors = new List<Doctor>();
+            Random random = new Random();
+
+            for (int i = 0; i < num; i++)
+            {
+                Console.WriteLine($"\n======== Doctor {i + 1} ========");
+                Console.Write("Enter Doctor Name: ");
+                string name = Console.ReadLine();
+                Console.Write("Enter Specialization: ");
+                string specialization = Console.ReadLine();
+                Console.Write("Enter Email: ");
+                string email = Console.ReadLine();
+
+                int doctorId = random.Next(5000, 9999);
+                Doctor doctor = new Doctor(
+                    doctorId,
+                    name,
+                    specialization,
+                    email
+                );
+
+                doctors.Add(doctor);
+                Console.WriteLine("------------------------------------");
+                Console.WriteLine("Doctor Registered Successfully!");
+                Console.WriteLine($"Doctor ID: {doctorId}");
+                Console.WriteLine("------------------------------------");
+            }
+
+            return doctors;
+        }
+    }
+
+    public class Reports
+    {
+        public void ShowStatistics(List<Student> students, List<Course> courses, List<Doctor> doctors)
+        {
+            Console.WriteLine("\n===============================");
+            Console.WriteLine("UNIVERSITY STATISTICS");
+            Console.WriteLine("===============================");
+            Console.WriteLine($"Total Students: {students.Count}");
+            Console.WriteLine($"Total Doctors : {doctors.Count}");
+            Console.WriteLine($"Total Courses : {courses.Count}");
+
+            if (students.Count > 0)
+            {
+                Student topStudent = students.OrderByDescending(s => s.GPA).First();
+                Console.WriteLine("\nTop GPA Student");
+                Console.WriteLine($"Name: {topStudent.Name}");
+                Console.WriteLine($"GPA : {topStudent.GPA}");
+            }
+
+            Dictionary<string, int> courseCount = new Dictionary<string, int>();
+            foreach (Student student in students)
+            {
+                foreach (Course course in student.RegisteredCourses)
+                {
+                    if (!courseCount.ContainsKey(course.CourseName))
+                    {
+                        courseCount[course.CourseName] = 0;
+                    }
+                    courseCount[course.CourseName]++;
+                }
+            }
+
+            if (courseCount.Count > 0)
+            {
+                var mostRegistered = courseCount.OrderByDescending(c => c.Value).First();
+                Console.WriteLine("\nMost Registered Course");
+                Console.WriteLine($"Course        : {mostRegistered.Key}");
+                Console.WriteLine($"Students Count: {mostRegistered.Value}");
+                Console.WriteLine("===============================");
+            }
+        }
+    }
+    // نهاية كود محمود حماد
+
+    // كود محمد كمال
+    #region Student Services Models
+    public class ServiceRequest
+    {
+        public int StudentId { get; set; }
+        public string StudentName { get; set; }
+        public string RequestType { get; set; }
+        public string Status { get; set; }
+
+        public ServiceRequest(int studentId, string studentName, string requestType)
+        {
+            StudentId = studentId;
+            StudentName = studentName;
+            RequestType = requestType;
+            Status = "Pending";
+        }
+    }
+    #endregion
+
+    #region Attendance Model
+    public class AttendanceRecord
+    {
+        public int StudentId { get; set; }
+        public string StudentName { get; set; }
+        public string CourseName { get; set; }
+        public int PresentDays { get; set; }
+        public int TotalDays { get; set; }
+
+        public double AttendancePercentage()
+        {
+            if (TotalDays == 0)
+                return 0;
+            return ((double)PresentDays / TotalDays) * 100;
+        }
+    }
+    #endregion
+
+    #region Student Services
+    public class StudentServices
+    {
+        private List<ServiceRequest> requests = new List<ServiceRequest>();
+
+        // طلب تأجيل فصل دراسي
+        public void RequestSemesterDeferral(Student student)
+        {
+            requests.Add(new ServiceRequest(student.StudentId, student.Name, "Semester Deferral"));
+            Console.WriteLine("Semester Deferral Request Submitted Successfully.");
+        }
+
+        // طلب استخراج كارنيه
+        public void RequestStudentCard(Student student)
+        {
+            requests.Add(new ServiceRequest(student.StudentId, student.Name, "Student Card"));
+            Console.WriteLine("Student Card Request Submitted Successfully.");
+        }
+
+        // طلب شهادة قيد
+        public void RequestEnrollmentCertificate(Student student)
+        {
+            requests.Add(new ServiceRequest(student.StudentId, student.Name, "Enrollment Certificate"));
+            Console.WriteLine("Enrollment Certificate Request Submitted Successfully.");
+        }
+
+        // عرض جميع الطلبات
+        public void ShowRequests()
+        {
+            Console.WriteLine("\n===============================");
+            Console.WriteLine("Students Requests");
+            Console.WriteLine("===============================");
+
+            if (requests.Count == 0)
+            {
+                Console.WriteLine("No Requests Found.");
+                return;
+            }
+
+            foreach (ServiceRequest request in requests)
+            {
+                Console.WriteLine($"Student ID  : {request.StudentId}");
+                Console.WriteLine($"Student Name: {request.StudentName}");
+                Console.WriteLine($"Request Type: {request.RequestType}");
+                Console.WriteLine($"Status      : {request.Status}");
+                Console.WriteLine("------------------------------------");
+            }
+        }
+    }
+    #endregion
+
+    #region Attendance Management
+    public class AttendanceManager
+    {
+        private List<AttendanceRecord> records = new List<AttendanceRecord>();
+
+        // تسجيل الحضور
+        public void RecordAttendance(Student student)
+        {
+            if (student.RegisteredCourses.Count == 0)
+            {
+                Console.WriteLine("Student Has No Registered Course.");
+                return;
+            }
+
+            string courseName = student.RegisteredCourses[0].CourseName;
+            Console.Write("Enter Total Lectures: ");
+            int total = int.Parse(Console.ReadLine());
+            Console.Write("Enter Attended Lectures: ");
+            int present = int.Parse(Console.ReadLine());
+
+            AttendanceRecord record = new AttendanceRecord()
+            {
+                StudentId = student.StudentId,
+                StudentName = student.Name,
+                CourseName = courseName,
+                PresentDays = present,
+                TotalDays = total
+            };
+
+            records.Add(record);
+            Console.WriteLine("Attendance Saved Successfully.");
+        }
+
+        // تقرير الحضور
+        public void ShowAttendanceReport()
+        {
+            Console.WriteLine("\n===============================");
+            Console.WriteLine("Attendance Report");
+            Console.WriteLine("===============================");
+
+            if (records.Count == 0)
+            {
+                Console.WriteLine("No Attendance Records Found.");
+                return;
+            }
+
+            foreach (AttendanceRecord record in records)
+            {
+                double percentage = record.AttendancePercentage();
+                Console.WriteLine($"Student   : {record.StudentName}");
+                Console.WriteLine($"Course    : {record.CourseName}");
+                Console.WriteLine($"Attendance: {percentage:F2}%");
+
+                if (percentage < 75)
+                {
+                    Console.WriteLine("WARNING: Attendance Below 75%");
+                }
+
+                Console.WriteLine("------------------------------------");
+            }
+        }
+    }
+    #endregion
+    // نهاية كود محمد كمال
+
+    // كود كريم عيد
+    public class StudentSearch
+    {
+        public void SearchById(List<Student> students, int id)
+        {
+            Student student = students.FirstOrDefault(s => s.StudentId == id);
+            if (student == null)
+            {
+                Console.WriteLine("Student Not Found");
+                return;
+            }
+
+            Console.WriteLine($"Name: {student.Name}");
+            Console.WriteLine($"ID  : {student.StudentId}");
+            Console.WriteLine($"GPA : {student.GPA}");
+        }
+    }
+
+    public class CourseSearch
+    {
+        public void SearchCourse(List<Course> courses, int courseId)
+        {
+            Course course = courses.FirstOrDefault(c => c.CourseId == courseId);
+            if (course == null)
+            {
+                Console.WriteLine("Course Not Found");
+                return;
+            }
+
+            course.DisplayCourse();
+        }
+    }
+    // نهاية كود كريم عيد
+
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            // ندى : إنشاء الكورسات
+            List<Course> courses = new List<Course>()
+            {
+                new Course(1, "OOP", 60, 50),
+                new Course(2, "Database", 80, 40),
+                new Course(3, "Networks", 120, 60),
+                new Course(4, "Backend", 150, 50),
+                new Course(5, "Frontend", 120, 40),
+                new Course(6, "Cloud", 50, 60)
+            };
+
+            // محمد هشام : قائمة الطلاب
+            List<Student> students = new List<Student>();
+
+            // محمود حماد : قائمة الدكاترة
+            List<Doctor> doctors = new List<Doctor>();
+
+            // محمد كمال : Student Services
+            StudentServices studentServices = new StudentServices();
+            AttendanceManager attendanceManager = new AttendanceManager();
+
+            // كريم عيد : Search System
+            StudentSearch studentSearch = new StudentSearch();
+            CourseSearch courseSearch = new CourseSearch();
+
+            bool exit = false;
+            while (!exit)
+            {
+                Console.WriteLine("\n========================");
+                Console.WriteLine("University Management System");
+                Console.WriteLine("========================");
+                Console.WriteLine("1- Student System");
+                Console.WriteLine("2- Doctor System");
+                Console.WriteLine("3- Student Services");
+                Console.WriteLine("4- Attendance Management");
+                Console.WriteLine("5- Reports & Statistics");
+                Console.WriteLine("6- Search System");
+                Console.WriteLine("7- Exit");
+                Console.Write("\nEnter Choice: ");
+                int choice = int.Parse(Console.ReadLine());
+
+                switch (choice)
+                {
+                    case 1:
+                        // محمد هشام
+                        StudentRegistration studentRegistration = new StudentRegistration();
+                        students.AddRange(studentRegistration.RegisterStudents());
+                        // نهاية محمد
+
+                        // ندى
+                        CourseRegistration registration = new CourseRegistration();
+                        foreach (Student student in students)
+                        {
+                            if (student.RegisteredCourses.Count == 0)
+                            {
+                                Console.WriteLine($"\nWelcome {student.Name}");
+                                registration.ShowCourse(courses);
+                                registration.RegisterCourse(student, courses);
+                                registration.ShowRegisteredCourses(student);
+                            }
+                        }
+                        // نهاية ندى
+                        break;
+
+                    case 2:
+                        // محمود حماد : تسجيل الدكاترة
+                        DoctorRegistration doctorRegistration = new DoctorRegistration();
+                        doctors.AddRange(doctorRegistration.RegisterDoctors());
+                        break;
+
+                    case 3:
+                        // محمد كمال
+                        Console.Write("Enter Student ID: ");
+                        int serviceStudentId = int.Parse(Console.ReadLine());
+                        Student serviceStudent = students.FirstOrDefault(s => s.StudentId == serviceStudentId);
+                        if (serviceStudent == null)
+                        {
+                            Console.WriteLine("Student Not Found!");
+                            break;
+                        }
+
+                        Console.WriteLine("\n1- Semester Deferral");
+                        Console.WriteLine("2- Student Card");
+                        Console.WriteLine("3- Enrollment Certificate");
+                        Console.WriteLine("4- Show Requests");
+                        int serviceChoice = int.Parse(Console.ReadLine());
+
+                        switch (serviceChoice)
+                        {
+                            case 1:
+                                studentServices.RequestSemesterDeferral(serviceStudent);
+                                break;
+                            case 2:
+                                studentServices.RequestStudentCard(serviceStudent);
+                                break;
+                            case 3:
+                                studentServices.RequestEnrollmentCertificate(serviceStudent);
+                                break;
+                            case 4:
+                                studentServices.ShowRequests();
+                                break;
+                        }
+                        break;
+
+                    case 4:
+                        Console.Write("Enter Student ID: ");
+                        int attendanceStudentId = int.Parse(Console.ReadLine());
+                        Student attendanceStudent = students.FirstOrDefault(s => s.StudentId == attendanceStudentId);
+                        if (attendanceStudent == null)
+                        {
+                            Console.WriteLine("Student Not Found!");
+                            break;
+                        }
+
+                        Console.WriteLine("\n1- Record Attendance");
+                        Console.WriteLine("2- Show Attendance Report");
+                        int attendanceChoice = int.Parse(Console.ReadLine());
+
+                        switch (attendanceChoice)
+                        {
+                            case 1:
+                                attendanceManager.RecordAttendance(attendanceStudent);
+                                break;
+                            case 2:
+                                attendanceManager.ShowAttendanceReport();
+                                break;
+                        }
+                        break;
+                    // نهاية كمال
+
+                    case 5:
+                        // محمود حماد : التقارير والإحصائيات
+                        Reports reports = new Reports();
+                        reports.ShowStatistics(students, courses, doctors);
+
+                        Console.WriteLine("\n\n========================================");
+                        Console.WriteLine("Students Registration Summary");
+                        Console.WriteLine("========================================");
+                        foreach (Student student in students)
+                        {
+                            Console.WriteLine($"\nStudent Name: {student.Name}");
+                            Console.WriteLine($"Student ID  : {student.StudentId}");
+                            Console.WriteLine("Registered Courses:");
+                            if (student.RegisteredCourses.Count == 0)
+                            {
+                                Console.WriteLine("No Courses Registered");
+                            }
+                            else
+                            {
+                                foreach (Course course in student.RegisteredCourses)
+                                {
+                                    Console.WriteLine($"- {course.CourseName}");
+                                }
+                            }
+                            Console.WriteLine("------------------------------------");
+                        }
+                        break;
+
+                    case 6:
+                        // كريم عيد : Search System
+                        Console.WriteLine("\n========================");
+                        Console.WriteLine("Search System");
+                        Console.WriteLine("========================");
+                        Console.WriteLine("1- Search Student");
+                        Console.WriteLine("2- Search Course");
+                        int searchChoice = int.Parse(Console.ReadLine());
+
+                        switch (searchChoice)
+                        {
+                            case 1:
+                                Console.Write("Enter Student ID: ");
+                                int studentId = int.Parse(Console.ReadLine());
+                                studentSearch.SearchById(students, studentId);
+                                break;
+                            case 2:
+                                Console.Write("Enter Course ID: ");
+                                int courseId = int.Parse(Console.ReadLine());
+                                courseSearch.SearchCourse(courses, courseId);
+                                break;
+                            default:
+                                Console.WriteLine("Invalid Choice");
+                                break;
+                        }
+                        break;
+                    // نهاية كريم
+
+                    case 7:
+                        // خروج من البرنامج
+                        exit = true;
+                        Console.WriteLine("Good Bye...");
+                        break;
+
+                    default:
+                        Console.WriteLine("Invalid Choice!");
+                        break;
+                }
+            }
+        }
+    }
+}
+```[cite: 1, 15, 31]
