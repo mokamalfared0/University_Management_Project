@@ -1,4 +1,4 @@
-# University Management System C# & OOP & ADVANCED
+# University Management System C#
 
 > **Recognition:** **Best Student Award Winner** — Final Project at **IEEE SHA Student Branch**.
 
