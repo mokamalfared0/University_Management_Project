@@ -12,6 +12,12 @@ A comprehensive console-based **University Management System** built using **OOP
 - **Search System:** Quickly look up students and courses by ID using LINQ queries[cite: 11, 12, 13, 29, 30].
 - **Reports & Statistics:** Display system-wide statistics, identify the top-GPA student, determine the most registered course, and summarize student enrollments[cite: 10, 11, 22, 23].
 
+## 🛠️ Technologies & Concepts Used
+
+- **Language:** C# (.NET Console Application)
+- **Core Concepts:** Arrays, Methods & Modular Programming, Loops, Conditional Logic, Input Validation (`TryParse`, LINQ), and String Manipulation.
+
+
 ## Team Members
 1. **Mohamed Kamal** *(Best Student Award Winner)*
 2. **Nada**
